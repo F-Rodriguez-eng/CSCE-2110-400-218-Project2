@@ -20,7 +20,19 @@ also any other extensions if needed by your soecific parts
 
 //Printing the menu, in accordance to M1
 void printMenu(){
-    cout << "\n-----( Smart Campus Navigation )-----\n"<<"1. View all facilities\n"<<"2. Search facility by ID\n"<<"3. View campus graph\n"<<"4. Display graph counts and degrees\n"<<"5. Find  reachable buildings (BFS)\n"<<"6. Add department\n"<<"7.Search department\n"<<"8. Display department hierarchy\n"<<"9. Run preorder traversal\n"<<"0. Exit\n"<<"Enter choice > ";
+    cout << "\n-----( Smart Campus Navigation )-----\n"
+    <<"1. View all facilities\n"
+    <<"2. Search facility by ID\n"
+    <<"3. View campus graph\n"
+    <<"4. Display graph counts and degrees\n"
+    <<"5. Find  reachable buildings (BFS)\n"
+    <<"6. Add department\n"
+    <<"7.Search department\n"
+    <<"8. Display department hierarchy\n"
+    <<"9. Run preorder traversal\n"
+    
+    <<"0. Exit\n"
+    <<"Enter choice > ";
 }
 
 //read function
@@ -72,7 +84,7 @@ void printFacilities(const vector<Facility>& list, const string& emptyMsg){
 
 //facility report
 void printFacilityReport(const string& path, const LoadReport& report){
-    cout << path << ": " << report.accepted << " accepted," << report.rejected << " rejected." << endl;
+    cout << path << ": " << report.accepted << " accepted, " << report.rejected << " rejected." << endl;
     for(size_t i =0; i < report.errors.size(); ++i){
         cout << " " << report.errors[i] << endl;
     }
@@ -163,6 +175,8 @@ int main(int argc, char* argv[]){
                 DepartmentMenu::preorder(departments);
             break;
             }
+
+
 
             case 0: cout << "Exiting, thank you using the Smart Campus Navigation System!\n";
             break;
