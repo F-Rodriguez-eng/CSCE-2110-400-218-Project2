@@ -8,6 +8,9 @@ using namespace std;//had #
 
 
 namespace {
+//buildings.txt
+const size_t BUILDING_NAME_FIELD =0;
+
 //Records a problem of one line
 void addError(LoadReport& report, size_t lineNo, const string& message) {
     ostringstream oss;
@@ -15,13 +18,21 @@ void addError(LoadReport& report, size_t lineNo, const string& message) {
     report.errors.push_back(oss.str());
     ++report.rejected;
 }
-
+bool isValidFacilityID(const string& id) {
+    if (id.size() !=4 || id[0] !='F') return false;
+    for (size_t i =1; i < id.size(); ++i)
+        if (id[i] < '0' || id[i] > '9') return false;
+    return true;
+}
 }  
 //Fills the list and the hash table
 LoadReport FacilityManager::loadFromFile(const string& path) {
     //we need an empty table and listy
-    table = FacilityHashTable();
-    records.clear();
+    FacilityHashTable newTable;
+    vector<Facility> newRecords;
+    
+    table = move(newTable);
+    records.swap(newRecords);
 
     LoadReport report;
     ifstream in(path.c_str());
@@ -30,6 +41,11 @@ LoadReport FacilityManager::loadFromFile(const string& path) {
         report.errors.push_back("Cannot open file: " + path);
         return report;
     }
+    if (buildingNames.empty()) {
+        report.errors.push_back("Building list is not loaded,cannot be checked.");
+            return report;
+            }
+    
     //To read the file line to line
     string raw;
     size_t lineNo = 0;
@@ -42,12 +58,14 @@ LoadReport FacilityManager::loadFromFile(const string& path) {
         if (line.empty() || line[0] == '#') {
             continue;
         }
-        //split a line with four parts
-        vector<string> fields = FileUtils::split(line, '|');
-        if (fields.size() != 4) {
+        //split a line with four part
+        if (count(line.begin(), line.end(), '|') != 3) {
             addError(report, lineNo, "expected 4 fields (ID|Name|Building|Category)");
             continue;
         }
+        vector<string> fields = FileUtils::split(line, '|');
+        fields.resize(4); 
+            
         //Remove extra spaces
         for (string& field : fields) {
             field = FileUtils::trim(field);
@@ -78,18 +96,23 @@ const Facility* FacilityManager::findByID(const string& id) const {
     return table.find(FileUtils::toUpper(FileUtils::trim(id)));
 }
 //finding the facilities by name
-vector<Facility> FacilityManager::searchByName(const string& keyword) const {
+vector<Facility> FacilityManager::searchByName(const string& name) const {
     vector<Facility> results;
 
     //makes the keyword lower case
-    string key = FileUtils::toLower(FileUtils::trim(keyword));
-    if (key.empty()) {
+    string target = FileUtils::toLower(FileUtils::trim(name));
+    for (const Facility& f : records) {
+    if (FileUtils::toLower(
+        FileUtils::trim(f.getName()))== target)
+     {
+         results.push_back(f);
+     }
         return results;
     }
 
     //checks every name
     for (const Facility& f : records) {
-        if (FileUtils::toLower(f.getName()).find(key) != string::npos) {
+        if (FileUtils::toLower(FileUtils::trim(f.getName())) ==(key) != string::npos) {
             results.push_back(f);
         }
     }
@@ -110,8 +133,8 @@ vector<Facility> FacilityManager::searchByCategory(const string& category) const
     return results;
 }
 
-map<string, size_t> FacilityManager::categoryCounts() const {
-    map<string, size_t> counts;
+vector<pair<string, size_t> FacilityManager::categoryCounts() const {
+    vector<string, size_t> counts;
     for (const Facility& f : records) {
         ++counts[f.getCategory()];
     }
