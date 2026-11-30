@@ -85,6 +85,7 @@ void printFacilities(const vector<Facility>& list, const string& emptyMsg){
 //facility report
 void printFacilityReport(const string& path, const LoadReport& report){
     cout << path << ": " << report.accepted << " accepted, " << report.rejected << " rejected." << endl;
+    cout << "hash table: capacity " << << report.capacity << ", entries " << report.entries << ", collisions " << report.collisions << endl;
     for(size_t i =0; i < report.errors.size(); ++i){
         cout << " " << report.errors[i] << endl;
     }
@@ -98,7 +99,7 @@ int main(int argc, char* argv[]){
     //required load order: buildings, connections, facilities, departments
     //Brenda (member A): facilities (buildings, connections, facilities loaded)
     FacilityManager facilities;
-    LoadReport faciReport = facilities.loadFromFile(dataDr + "/facilities.txt");
+    LoadReport faciReport = facilities.loadFromFile(dataDr + "/facilities.txt", campusGraph);
     printFacilityReport(dataDr + "/facilities.txt", faciReport);
     //Michael (member B): campus graph
     CampusGraph campusGraph;
