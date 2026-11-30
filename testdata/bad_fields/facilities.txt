@@ -10,6 +10,6 @@ F008|Fitness Center|Gym|Recreation
 F009|Room 205|Science Building|Classroom
 F010|Research Help Desk|Library|Library
 F020||Library|Classroom
-F021|Room 103|Library|
-F022|Room 104||Classroom
-|Room 102|Library|Classroom
+F021|Periodicals Desk|Library|
+F022|Media Lab||Computer Lab
+|Print Station|Library|Computer Lab

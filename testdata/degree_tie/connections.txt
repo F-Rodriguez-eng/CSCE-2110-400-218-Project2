@@ -1,0 +1,3 @@
+Chemistry Building|Physics Building
+Physics Building|Math Building
+Math Building|Biology Building

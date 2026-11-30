@@ -1,0 +1,4 @@
+  F001  |  Main Reading Room  |  Library  |  Library  
+f002|Tutoring Center|library|Tutoring Center
+F003|Room #5|Student Union|Classroom
+F004|Computer Lab A|Science Building|Computer Lab

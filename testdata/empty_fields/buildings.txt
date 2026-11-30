@@ -1,0 +1,5 @@
+Chemistry Building
+Physics Building
+Math Building
+Biology Building
+Greenhouse
