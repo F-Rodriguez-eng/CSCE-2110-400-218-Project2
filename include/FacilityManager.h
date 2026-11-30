@@ -25,6 +25,9 @@ void print(ostream& out) const;
 
 class FacilityManager {
 public:
+
+    //Includes the names of only valid buildins
+    bool loadingBuildings(const string& path);
     // To replace any previously loaded data.
     LoadReport loadFromFile(const string& path);
     //We need to be able to look up the Id by using hash table
@@ -37,7 +40,7 @@ public:
     vector<Facility> searchByCategory(const string& category) const;
 
     // Number of accepted facilities per category
-    map<string, size_t> categoryCounts() const;
+    vector<pair<string, size_t> categoryCounts() const;
 
     void displayCategoryReport() const;
 
@@ -49,7 +52,9 @@ public:
 private:
     FacilityHashTable table;
     // accepted records, in file order
-    vector<Facility> records;  
+    vector<Facility> records; 
+    //lowercase names
+    set<string> buildingNames;
 };
 
 #endif
