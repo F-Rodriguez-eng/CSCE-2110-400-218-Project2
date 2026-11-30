@@ -174,7 +174,7 @@ void FacilityManager::displayCategoryReport() const {
 
     vector<pair<string, size_t>> counts = categoryCounts();
 
-    size_t widtch = 8;
+    size_t width = 8;
     for (size_t i = 0; i < counts.size(); ++i){
         width = max(width, counts[i].first.size());
     }

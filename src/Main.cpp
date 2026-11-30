@@ -97,12 +97,12 @@ int main(int argc, char* argv[]){
     string dataDr = (argc > 1) ? argv[1] : "data";
 
     //required load order: buildings, connections, facilities, departments
+    CampusGraph campusGraph;
     //Brenda (member A): facilities (buildings, connections, facilities loaded)
     FacilityManager facilities;
     LoadReport faciReport = facilities.loadFromFile(dataDr + "/facilities.txt", campusGraph);
     printFacilityReport(dataDr + "/facilities.txt", faciReport);
     //Michael (member B): campus graph
-    CampusGraph campusGraph;
     campusGraph.loadBuildings(dataDr + "/buildings.txt");
     campusGraph.loadConnections(dataDr + "/connections.txt");
     //Fernando (member C) departments
