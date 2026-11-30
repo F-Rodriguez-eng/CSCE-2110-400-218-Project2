@@ -31,6 +31,7 @@ public:
 private:
     vector<vector<Facility>> buckets;
     size_t count;
+    size_t collisions;
 
     void rehash(size_t newBucketCount);
 };
