@@ -23,18 +23,24 @@ void printMenu(){
     cout << "\n-----( Smart Campus Navigation )-----\n"
     <<"1. View all facilities\n"
     <<"2. Search facility by ID\n"
-    <<"3. View campus graph\n"
-    <<"4. Display graph counts and degrees\n"
-    <<"5. Find  reachable buildings (BFS)\n"
-    <<"6. Add department\n"
-    <<"7.Search department\n"
-    <<"8. Display department hierarchy\n"
-    <<"9. Run preorder traversal\n"
-    
+    <<"3. Search facility by name\n"
+    <<"4. Search facility by category\n"
+    <<"5. View campus graph\n"
+    <<"6. Display graph counts and degrees\n"
+    <<"7. Find reachable buildings (BFS)\n"
+    <<"8. Find shortest path (BFS)\n"
+    <<"9. Add department\n"
+    <<"10. Search department\n"
+    <<"11. Display department hierarchy\n"
+    <<"12. Preorder traversal\n"
+    <<"13. Postorder traversal\n"
+    <<"14. Level-order traversal\n"
+    <<"15. Department statistics\n"
+    <<"16. Facility category report\n"
+    <<"17. Graph connectivity report\n"
     <<"0. Exit\n"
     <<"Enter choice > ";
 }
-
 //read function
 int readChoice(){
     string line;
