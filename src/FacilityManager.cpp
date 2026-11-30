@@ -26,7 +26,7 @@ bool isValidFacilityID(const string& id) {
 }
 }  
 //Fills the list and the hash table
-LoadReport FacilityManager::loadFromFile(const string& path) {
+LoadReport FacilityManager::loadFromFile(const string& path, const set<string>& validBuildings) {
     //we need an empty table and listy
     FacilityHashTable newTable;
     vector<Facility> newRecords;
