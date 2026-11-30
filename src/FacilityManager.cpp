@@ -8,6 +8,9 @@ using namespace std;//had #
 
 
 namespace {
+//buildings.txt
+const size_t BUILDING_NAME_FIELD =0;
+
 //Records a problem of one line
 void addError(LoadReport& report, size_t lineNo, const string& message) {
     ostringstream oss;
@@ -38,6 +41,11 @@ LoadReport FacilityManager::loadFromFile(const string& path) {
         report.errors.push_back("Cannot open file: " + path);
         return report;
     }
+    if (buildingNames.empty()) {
+        report.errors.push_back("Building list is not loaded,cannot be checked.");
+            return report;
+            }
+    
     //To read the file line to line
     string raw;
     size_t lineNo = 0;
@@ -88,12 +96,17 @@ const Facility* FacilityManager::findByID(const string& id) const {
     return table.find(FileUtils::toUpper(FileUtils::trim(id)));
 }
 //finding the facilities by name
-vector<Facility> FacilityManager::searchByName(const string& keyword) const {
+vector<Facility> FacilityManager::searchByName(const string& name) const {
     vector<Facility> results;
 
     //makes the keyword lower case
-    string key = FileUtils::toLower(FileUtils::trim(keyword));
-    if (key.empty()) {
+    string target = FileUtils::toLower(FileUtils::trim(name));
+    for (const Facility& f : records) {
+    if (FileUtils::toLower(
+        FileUtils::trim(f.getName()))== target)
+     {
+         results.push_back(f);
+     }
         return results;
     }
 
@@ -120,8 +133,8 @@ vector<Facility> FacilityManager::searchByCategory(const string& category) const
     return results;
 }
 
-map<string, size_t> FacilityManager::categoryCounts() const {
-    map<string, size_t> counts;
+vector<pair<string, size_t> FacilityManager::categoryCounts() const {
+    vector<string, size_t> counts;
     for (const Facility& f : records) {
         ++counts[f.getCategory()];
     }
