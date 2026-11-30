@@ -1,5 +1,5 @@
 Project 2: Smart Campus Navigation and Facility Analytics System
-DESIGN DOCUMENT - Milestone 1
+DESIGN DOCUMENT
 
 1. FACILITY HASH TABLE - BRENDA
 Facility IDs are normalized to uppercase (F plus three digits). The project
