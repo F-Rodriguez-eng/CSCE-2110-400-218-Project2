@@ -68,8 +68,8 @@ bool FacilityHashTable::contains(const string& id) const {
     return find(id) != nullptr;
 }
 
-size_t FacilityHashTable::collisionsCount() const {
-    return collisoions;
+size_t FacilityHashTable::collisionCount() const {
+    return collisions;
 }//collisions counted during insertion
 
 size_t FacilityHashTable::size() const {

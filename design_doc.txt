@@ -47,7 +47,9 @@ DepartmentNode, DepartmentTree, and DepartmentMenu implement a general tree
 with any number of children per node. M1 features include load, add,
 search, hierarchy display, and preorder traversal. Final adds postorder,
 level-order, and tree statistics. [confirm node storage, traversal
-implementation, and memory cleanup before submitting.]
+implementation, and memory cleanup before submitting.] Using a combination
+of namespace for DepartmentMenu organization, classes for regular tree functions,
+and structs for tree nodes to do actions such as traversal orf the tree.
 
 4. INTEGRATION AND VALIDATION
 Load files in this order: buildings, connections, facilities, departments.

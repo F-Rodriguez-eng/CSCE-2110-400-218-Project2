@@ -14,7 +14,7 @@ struct DepartmentNode{
     DepartmentNode* par; //root nullptr
     vector<DepartmentNode*> child; //insert order
 
-    explicit DepartmentNode(const string& deptName, DepartmentNode* parNode) : name(deptName), par(parNode) {} //implicit conversions encountered
+    explicit DepartmentNode(const string& deptName, DepartmentNode* parNode = nullptr) : name(deptName), par(parNode) {} //implicit conversions encountered
 };
 
 #endif
