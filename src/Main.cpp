@@ -172,16 +172,50 @@ int main(int argc, char* argv[]){
             }
 
             case 9:{ // +preorder traversal through departments
-                DepartmentMenu::preorder(departments);
+                DepartmentMenu::addDept(departments);
             break;
             }
 
+            case 10:{ //add department function
+                DepartmentMenu::searchDept(departments);
+                break;
+            }
 
+            case 11:{ //search department function
+                DepartmentMenu::displayHier(departments);
+                break;
+            }
+
+            case 12:{
+                
+                break;
+            }
+
+            case 13:{
+
+                break;
+            }
+
+            case 14:{
+                break;
+            }
+
+            case 15:{
+                break;
+            }
+
+            case 16:{
+                break;
+            }
+
+            case 17:{
+                break;
+            }
 
             case 0: cout << "Exiting, thank you using the Smart Campus Navigation System!\n";
-            break;
+                break;
 
-            default: cout << "ERROR: Choice is invalid. Choose an option from 0 to 9!\n";
+            default: cout << "ERROR: Choice is invalid. Choose an option from 0 to 17!\n";
                                                                    
         }
     }

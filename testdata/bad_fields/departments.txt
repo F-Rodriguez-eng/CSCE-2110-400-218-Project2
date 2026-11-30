@@ -1,0 +1,11 @@
+# DepartmentName|ParentName
+University|NONE
+College of Engineering|University
+College of Science|University
+Computer Science|College of Engineering
+Electrical Engineering|College of Engineering
+Mathematics|College of Science
+Physics|College of Science
+computer science|College of Engineering
+|University
+Biology|
