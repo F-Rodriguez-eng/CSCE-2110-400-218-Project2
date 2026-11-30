@@ -15,13 +15,21 @@ void addError(LoadReport& report, size_t lineNo, const string& message) {
     report.errors.push_back(oss.str());
     ++report.rejected;
 }
-
+bool isValidFacilityID(const string& id) {
+    if (id.size() !=4 || id[0] !='F') return false;
+    for (size_t i =1; i < id.size(); ++i)
+        if (id[i] < '0' || id[i] > '9') return false;
+    return true;
+}
 }  
 //Fills the list and the hash table
 LoadReport FacilityManager::loadFromFile(const string& path) {
     //we need an empty table and listy
-    table = FacilityHashTable();
-    records.clear();
+    FacilityHashTable newTable;
+    vector<Facility> newRecords;
+    
+    table = move(newTable);
+    records.swap(newRecords);
 
     LoadReport report;
     ifstream in(path.c_str());
@@ -42,12 +50,14 @@ LoadReport FacilityManager::loadFromFile(const string& path) {
         if (line.empty() || line[0] == '#') {
             continue;
         }
-        //split a line with four parts
-        vector<string> fields = FileUtils::split(line, '|');
-        if (fields.size() != 4) {
+        //split a line with four part
+        if (count(line.begin(), line.end(), '|') != 3) {
             addError(report, lineNo, "expected 4 fields (ID|Name|Building|Category)");
             continue;
         }
+        vector<string> fields = FileUtils::split(line, '|');
+        fields.resize(4); 
+            
         //Remove extra spaces
         for (string& field : fields) {
             field = FileUtils::trim(field);
@@ -89,7 +99,7 @@ vector<Facility> FacilityManager::searchByName(const string& keyword) const {
 
     //checks every name
     for (const Facility& f : records) {
-        if (FileUtils::toLower(f.getName()).find(key) != string::npos) {
+        if (FileUtils::toLower(FileUtils::trim(f.getName())) ==(key) != string::npos) {
             results.push_back(f);
         }
     }
