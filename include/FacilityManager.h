@@ -4,6 +4,7 @@
 #include "Facility.h"
 #include "FacilityHashTable.h"
 #include "LoadReport.h"
+#include "CampusGraph.h"
 #include <cstddef>
 #include <map>
 #include <string>
@@ -13,7 +14,7 @@
 using namespace std;//had #
 
 //shows the results when loading a file 
-struct LoadReport {
+/*struct LoadReport {
 size_t accepted =0;
 size_t rejected =0;
 size_t capacity =0;
@@ -22,15 +23,15 @@ size_t collisons=0;
 vector<string> errors;
 
 void print(ostream& out) const;
-};
+};*///already made inloadreport.h
 
 class FacilityManager {
 public:
 
     //Includes the names of only valid buildins
-    bool loadingBuildings(const string& path);
+    //bool loadingBuildings(const string& path);
     // To replace any previously loaded data.
-    LoadReport loadFromFile(const string& path);
+    LoadReport loadFromFile(const string& path, const CampusGraph& graph);
     //We need to be able to look up the Id by using hash table
     // Should be case-insensitive since IDs are stored upper-case
 

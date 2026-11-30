@@ -1,5 +1,6 @@
 #include "FacilityManager.h"
 #include "FileUtils.h"
+#include <algorithm>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -9,7 +10,7 @@ using namespace std;//had #
 
 namespace {
 //buildings.txt
-const size_t BUILDING_NAME_FIELD =0;
+//const size_t BUILDING_NAME_FIELD =0;
 
 //Records a problem of one line
 void addError(LoadReport& report, size_t lineNo, const string& message) {
@@ -41,10 +42,10 @@ LoadReport FacilityManager::loadFromFile(const string& path, const CampusGraph& 
         report.errors.push_back("Cannot open file: " + path);
         return report;
     }
-    if (buildingNames.empty()) {
+    /*if (buildingNames.empty()) {
         report.errors.push_back("Building list is not loaded,cannot be checked.");
             return report;
-            }
+            }*/
     
     //To read the file line to line
     string raw;
@@ -68,8 +69,8 @@ LoadReport FacilityManager::loadFromFile(const string& path, const CampusGraph& 
         //Remove extra spaces
         for (string& field : fields) {
             field = FileUtils::trim(field);
-            addError(report, lineNo, "empty field");
-            continue;
+            /*addError(report, lineNo, "empty field");
+            continue;*/
         }
         //ids compared and stored
         string id = FileUtils::toUpper(fields[0]);
@@ -89,7 +90,7 @@ LoadReport FacilityManager::loadFromFile(const string& path, const CampusGraph& 
             continue;
         }
         
-        Facility facility(FileUtils::toUpper(fields[0]), fields[1], fields[3], fields[2]);
+        Facility facility(id, fields[1], fields[3], building);
 
         //Adding to the hash table
         if (!table.insert(facility)) {
@@ -141,14 +142,25 @@ vector<Facility> FacilityManager::searchByCategory(const string& category) const
         if (FileUtils::toLower(FileUtils::trim(f.getCategory())) == key) {
             results.push_back(f);
         }
-    }5
+    }
     return results;
 }
 
 vector<pair<string, size_t>> FacilityManager::categoryCounts() const {
-    vector<string, size_t> counts;
+    vector<pair<string, size_t>> counts;
     for (const Facility& f : records) {
-        ++counts[f.getCategory()];
+        //++counts[f.getCategory()];
+        bool found = false;
+        for (size_t i = 0; i < counts.size(); ++i){
+            if(FileUtils::toLower(counts[i].first) == FileUtils::toLower(f.getCategory())){
+                ++counts[i].second;
+                found = true;
+                break;
+            }
+        }
+        if (!found){
+            counts.push_back(make_pair(f.getCategory(), static_cast<size_t>(1)));
+        }
     }
     return counts;
 }
@@ -156,23 +168,31 @@ vector<pair<string, size_t>> FacilityManager::categoryCounts() const {
 void FacilityManager::displayCategoryReport() const {
     cout << "\n=== CATEGORY REPORT ===\n";
     if (records.empty()) {
-        cout << "No facilities loaded.\n";
+        cout << "No facilities available.\nTotal: 0\n";
         return;
     }
 
-    cout << left << setw(20) << "Category"
-              << setw(8) << "Count" << "Share\n";
-    cout << string(40, '-') << "\n";
+    vector<pair<string, size_t>> counts = categoryCounts();
 
-    for (const auto& entry : categoryCounts()) {
-        double share = 100.0 * static_cast<double>(entry.second) /
+    size_t widtch = 8;
+    for (size_t i = 0; i < counts.size(); ++i){
+        width = max(width, counts[i].first.size());
+    }
+    width += 2;
+
+    cout << left << setw(static_cast<int>(width)) << "Category"
+              << setw(8) << "Count" << "Share\n";
+    cout << string(width + 16, '-') << "\n";
+
+    for (size_t i = 0; i < counts.size(); ++i) {
+        double share = 100.0 * static_cast<double>(counts[i].second) /
                        static_cast<double>(records.size());
-        cout << left << setw(20) << entry.first
-                  << setw(8) << entry.second
+        cout << left << setw(static_cast<int>(width)) << counts[i].first
+                  << setw(8) << counts[i].second
                   << fixed << setprecision(1) << share << "%\n";
     }
-    cout << string(40, '-') << "\n";
-    cout << left << setw(20) << "Total" << records.size() << "\n";
+    cout << string(width + 16, '-') << "\n";
+    cout << left << setw(static_cast<int>(width)) << "Total" << setw(8) << records.size() << "\n";
 }
 
 size_t FacilityManager::totalFacilities() const { return records.size(); }

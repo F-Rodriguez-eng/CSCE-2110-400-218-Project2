@@ -22,6 +22,7 @@ public:
 
     size_t size() const;
     size_t bucketCount() const;
+    size_t collisionCount() const;
     size_t emptyBucketCount() const;
     size_t longestChain() const;
     double loadFactor() const;

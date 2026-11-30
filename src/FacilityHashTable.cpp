@@ -5,7 +5,7 @@ using namespace std;
 
 //Creating an hash table with initial bucket
 FacilityHashTable::FacilityHashTable(size_t initialBuckets)
-    : buckets(initialBuckets == 0 ? 1 : initialBuckets), count(0) {}
+    : buckets(initialBuckets == 0 ? 1 : initialBuckets), count(0), collisions(0) {}
 
 // Converting a facility ID into hash value
 size_t FacilityHashTable::hashString(const string& key) {
@@ -68,8 +68,13 @@ bool FacilityHashTable::contains(const string& id) const {
     return find(id) != nullptr;
 }
 
-size_t FacilityHashTable::size() const { 
-    return count; }//total number of facilities
+size_t FacilityHashTable::collisionsCount() const {
+    return collisoions;
+}//collisions counted during insertion
+
+size_t FacilityHashTable::size() const {
+    return count; 
+}//total number of facilities
 
 
 size_t FacilityHashTable::bucketCount() const {
