@@ -75,8 +75,11 @@ LoadReport FacilityManager::loadFromFile(const string& path, const set<string>& 
             addError(report, lineNo, "empty field");
             continue;
         }
+        if (!isValidFacilityID(id)) {
+            addError(report, lineNo, "invalid facility ID ' " + fields[0] + " ' (expected F followed by the three digits");
+            continue;
+        }
         
-
         Facility facility(FileUtils::toUpper(fields[0]), fields[1], fields[3], fields[2]);
 
         //Adding to the hash table
