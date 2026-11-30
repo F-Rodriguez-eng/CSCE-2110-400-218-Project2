@@ -186,29 +186,33 @@ int main(int argc, char* argv[]){
                 break;
             }
 
-            case 12:{
-                
+            case 12:{//preorder traversal
+                DepartmentMenu::preorder(departments);
                 break;
             }
 
-            case 13:{
-
+            case 13:{//postorder traversal
+                DepartmentMenu::postorder(departments);
                 break;
             }
 
-            case 14:{
+            case 14:{//levelorder traversal
+                DepartmentMenu::levelOrder(departments);
                 break;
             }
 
-            case 15:{
+            case 15:{//statistics
+                DepartmentMenu::statistics(departments);
                 break;
             }
 
-            case 16:{
+            case 16:{//facility category report
+                facilities.displayCategoryReport();
                 break;
             }
 
-            case 17:{
+            case 17:{//graph connectivity report
+                campusGraph.connectivityReport();
                 break;
             }
 
