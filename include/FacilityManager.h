@@ -8,7 +8,20 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <utility>
 using namespace std;//had #
+
+//shows the results when loading a file 
+struct LoadReport {
+size_t accepted =0;
+size_t rejected =0;
+size_t capacity =0;
+size_t entries =0;
+size_t collisons=0;
+vector<string> errors;
+
+void print(ostream& out) const;
+};
 
 class FacilityManager {
 public:
