@@ -26,7 +26,7 @@ bool isValidFacilityID(const string& id) {
 }
 }  
 //Fills the list and the hash table
-LoadReport FacilityManager::loadFromFile(const string& path, const set<string>& validBuildings) {
+LoadReport FacilityManager::loadFromFile(const string& path, const CampusGraph& graph) {
     //we need an empty table and listy
     FacilityHashTable newTable;
     vector<Facility> newRecords;
@@ -64,12 +64,15 @@ LoadReport FacilityManager::loadFromFile(const string& path, const set<string>& 
             continue;
         }
         vector<string> fields = FileUtils::split(line, '|');
-        fields.resize(4); 
-            
+
         //Remove extra spaces
         for (string& field : fields) {
             field = FileUtils::trim(field);
+            addError(report, lineNo, "empty field");
+            continue;
         }
+        //ids compared and stored
+        string id = FileUtils::toUpper(fields[0]);
         if (fields[0].empty() || fields[1].empty() ||
             fields[2].empty() || fields[3].empty()) {
             addError(report, lineNo, "empty field");
@@ -77,6 +80,12 @@ LoadReport FacilityManager::loadFromFile(const string& path, const set<string>& 
         }
         if (!isValidFacilityID(id)) {
             addError(report, lineNo, "invalid facility ID ' " + fields[0] + " ' (expected F followed by the three digits");
+            continue;
+        }
+
+        string building = graph.canonicalBuildingName(fields[2]);
+        if (building.empty()){
+            addError(report, lineNo, "unknown building '" + fields[2]+"'");
             continue;
         }
         
@@ -92,6 +101,11 @@ LoadReport FacilityManager::loadFromFile(const string& path, const set<string>& 
         records.push_back(facility);
         ++report.accepted;
     }
+
+    //hash diagnostic
+    report.capacity = table.bucketCount();
+    report.entries = table.size();
+    report.collisions = table.collisionCount();
     return report;
 }
 //finding the facility ID using hash table
@@ -104,18 +118,13 @@ vector<Facility> FacilityManager::searchByName(const string& name) const {
 
     //makes the keyword lower case
     string target = FileUtils::toLower(FileUtils::trim(name));
-    for (const Facility& f : records) {
-    if (FileUtils::toLower(
-        FileUtils::trim(f.getName()))== target)
-     {
-         results.push_back(f);
-     }
+    if(target.empty()){
         return results;
     }
 
     //checks every name
     for (const Facility& f : records) {
-        if (FileUtils::toLower(FileUtils::trim(f.getName())) ==(key) != string::npos) {
+        if (FileUtils::toLower(FileUtils::trim(f.getName())) == target) {
             results.push_back(f);
         }
     }
@@ -129,14 +138,14 @@ vector<Facility> FacilityManager::searchByCategory(const string& category) const
         return results;
     }
     for (const Facility& f : records) {
-        if (FileUtils::toLower(f.getCategory()) == key) {
+        if (FileUtils::toLower(FileUtils::trim(f.getCategory())) == key) {
             results.push_back(f);
         }
-    }
+    }5
     return results;
 }
 
-vector<pair<string, size_t> FacilityManager::categoryCounts() const {
+vector<pair<string, size_t>> FacilityManager::categoryCounts() const {
     vector<string, size_t> counts;
     for (const Facility& f : records) {
         ++counts[f.getCategory()];

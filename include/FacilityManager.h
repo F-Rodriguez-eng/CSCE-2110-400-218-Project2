@@ -8,6 +8,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <set>
 #include <utility>
 using namespace std;//had #
 
@@ -40,7 +41,7 @@ public:
     vector<Facility> searchByCategory(const string& category) const;
 
     // Number of accepted facilities per category
-    vector<pair<string, size_t> categoryCounts() const;
+    vector<pair<string, size_t>> categoryCounts() const;
 
     void displayCategoryReport() const;
 
