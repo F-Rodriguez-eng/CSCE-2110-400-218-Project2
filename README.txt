@@ -35,7 +35,10 @@ Graph
 Department Hierarchy
 -Tree structure
 -Tree Preorder Traversal
--Department Loading
+-Department Loading and adding
+-Department search
+-Preorder, postorder and level-order traversals
+-Department statistics
 
 File management
 -Reading the campus data from the text files
@@ -49,7 +52,7 @@ DepartmentTree.h-handles the department hierarchy and traversals
 DepartmentNode.h - defines data structure for a single department(node) in the department tree
 DepartmentMenu.h - neatly organizes Main menu loop functions for a cleaner and less cluttered main.
 Facility.h/cpp-Declares the facility class and functions
-Text files- Store campus facility routes and the data
+Text files- Store campus facility routes and the data (buildings, connectinos, facilities, and departments)
 .gitignore - Prevents unnecessary files such as compiled programs and temporary files from being added to GitHub.
 CONTRIBUTIONS.txt - Lists team members and their individual contributions to the project.
 design_document.txt - Explains the data structures, algorithms, and design decisions used in the project.
