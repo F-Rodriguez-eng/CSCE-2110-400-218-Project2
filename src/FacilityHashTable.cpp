@@ -39,6 +39,11 @@ bool FacilityHashTable::insert(const Facility& f) {
 
     size_t index = hashString(f.getID()) % buckets.size();
 
+    //collision
+    if (!buckets[index].empty()) {
+        ++collisions;
+    }
+    
     //stores the facility in the bucket
     buckets[index].push_back(f);
     ++count;//increased the number of facilities stored
@@ -78,7 +83,7 @@ size_t FacilityHashTable::emptyBucketCount() const {
     }
     return empty;
 }
-
+//shows the size of the full bucket
 size_t FacilityHashTable::longestChain() const {
     size_t longest = 0;
     for (const auto& chain : buckets) {
